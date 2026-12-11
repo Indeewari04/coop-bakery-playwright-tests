@@ -1,0 +1,20 @@
+{
+  "name": "coop-bakery-playwright-tests",
+  "version": "1.0.0",
+  "description": "End-to-end and security-rules tests for the Galnewa Co-op Bakery website, written with Playwright and the Firebase Emulator Suite",
+  "scripts": {
+    "test": "node support/get-app.mjs && firebase emulators:exec --only auth,firestore --project demo-coop-bakery \"playwright test\"",
+    "test:headed": "node support/get-app.mjs && firebase emulators:exec --only auth,firestore --project demo-coop-bakery \"playwright test --headed\"",
+    "test:ui": "node support/get-app.mjs && firebase emulators:exec --only auth,firestore --project demo-coop-bakery \"playwright test --ui\"",
+    "report": "playwright show-report"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "@playwright/test": "^1.63.0",
+    "firebase": "10.14.1",
+    "firebase-admin": "^14.6.0",
+    "firebase-tools": "^15.39.0"
+  },
+  "private": true
+}
